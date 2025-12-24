@@ -49,7 +49,18 @@ console.log("remove")
 
   return (
     <div className=" mx-auto bg-white shadow-md rounded-lg p-6 mt-6 relative">
-      <h2 className="text-xl font-semibold mb-4 text-center"> Staff List</h2>
+      <div className="flex justify-between items-baseline mb-3">
+      <h2 className="text-xl font-semibold"> Staff List</h2>
+
+         {/* Add Event Button */}
+        <button
+          onClick={() => {"<NewEvent />"}}
+          className="shadow-md border border-gray-500  text-zinc-700 px-4 py-2 rounded hover:bg-gray-200 transition"
+        >
+            ➕ Add New Staff
+        </button>
+  
+      </div>
 
       {/* Event List */}
       {events.length > 0 ? (
@@ -83,15 +94,7 @@ console.log("remove")
         <p className="text-center text-gray-500">No Staffs you have.</p>
       )}
 
-      {/* Add Event Button */}
-      <div className="mt-6 text-center">
-        <button
-          onClick={() => {"<NewEvent />"}}
-          className="shadow-md border border-gray-500  text-zinc-700 px-4 py-2 rounded hover:bg-gray-200 transition"
-        >
-            ➕ Add New Staff
-        </button>
-      </div>
+    
       
       {popup && (
         <ConfirmPopup

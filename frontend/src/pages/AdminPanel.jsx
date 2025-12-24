@@ -1,7 +1,8 @@
 // File: src/App.jsx
 import React, { Suspense, useRef, useState } from "react";
-import { Menu, LogOut, Users, QrCode, CalendarDays, BarChart3 } from "lucide-react";
+import { Menu, LogOut, Users, QrCode, CalendarDays, BarChart3 ,Settings} from "lucide-react";
 import Loading from "../utills/Loading";
+const AdminSettings = React.lazy(()=>import("./AdminSettings"));
 const ADashboard = React.lazy(()=>import("./ADashboard")) ;
 const ManagePasses = React.lazy(()=> import("./ManagePasses"));
 const Events = React.lazy( ()=>import("./Events"));
@@ -17,6 +18,7 @@ export default function AdminPanel() {
     { title: "Manage Passes", icon: <QrCode size={20} /> },
     { title: "Events", icon: <CalendarDays size={20} /> },
     { title: "Staffs",icon: <Users size={20} /> },
+    { title: "Setting",icon: <Settings size={20} /> },
   ];
 
   const togglemenu = (title)=>{
@@ -34,7 +36,7 @@ export default function AdminPanel() {
         <div className=" hidden h-[8%] sm:flex items-center justify-between p-4">
           <h1 className={`text-xl font-bold ${!open && "hidden"}`}>Admin</h1>
           <button onClick={() => setOpen(prev => !prev)}>
-            <Menu />
+            <Menu className="cursor-col-resize" />
           </button>
         </div>
 
@@ -51,7 +53,7 @@ export default function AdminPanel() {
               </span>}
             </div>
           ))}
-          <button className="  flex items-center gap-2 p-2 text-gray-600 hover:text-red-600 transition">
+          <button className="   items-center gap-2 p-2 text-gray-600 hover:text-red-600 transition hidden sm:flex">
             <LogOut size={20} /> {open && <span className="hidden sm:inline-block">Logout</span>}
           </button>
         </nav>
@@ -68,6 +70,7 @@ export default function AdminPanel() {
       {(select =="Manage Passes") &&   <ManagePasses />}
       {(select =='Events') &&   <Events />}
       {(select =='Staffs') &&   <ManageUsers />}
+      {(select =='Setting') &&   <AdminSettings />}
 
       </Suspense>
 

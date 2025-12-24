@@ -1,16 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Settings } from "lucide-react"; // settings icon from lucide-react
+import { useNavigate } from "react-router-dom";
 
 export default function Event() {
+  const navigate = useNavigate();
   const [events, setEvents] = useState([
     { id: 1, name: "React Workshop", date: "2025-09-25" },
     { id: 2, name: "Hackathon", date: "2025-10-05" },
     { id: 3, name: "Hackathon", date: "2025-10-05" },
     { id: 4, name: "Hackathon", date: "2025-10-05" },
-    { id: 4, name: "Hackathon", date: "2025-10-05" },
-    { id: 4, name: "Hackathon", date: "2025-10-05" },
-    { id: 4, name: "Hackathon", date: "2025-10-05" },
-    { id: 4, name: "Hackathon", date: "2025-10-05" },
+    { id: 5, name: "Hackathon", date: "2025-10-05" },
+    { id: 6, name: "Hackathon", date: "2025-10-05" },
+    { id: 7, name: "Hackathon", date: "2025-10-05" },
+    { id: 8, name: "Hackathon", date: "2025-10-05" },
   ]);
 
   const [activeMenu, setActiveMenu] = useState(null); // which event’s settings menu is open
@@ -51,8 +53,17 @@ console.log("update")
 
   return (
     <div className=" mx-auto bg-white shadow-md rounded-lg p-6 mt-6 relative">
-      <h2 className="text-xl font-semibold mb-4 text-center"> Event List</h2>
+      <div className="flex justify-between items-end  mb-4">
+        <h2 className="text-xl font-semibold   "> Event List</h2>
+        <button
+          onClick={() => {"<NewEvent />"}}
+          className="shadow-md border  border-gray-500  text-zinc-700 px-4 py-2 rounded hover:bg-gray-200 transition"
+        >
+            ➕ Create New Event
+        </button>
 
+</div>
+      
       {/* Event List */}
       {events.length > 0 ? (
         <ul className="space-y-2">
@@ -60,7 +71,8 @@ console.log("update")
             <li
             
               key={event.id}
-              className="flex h-20 justify-between items-center  bg-gray-100 px-4 py-2 rounded relative cursor-pointer "
+              onClick={()=>navigate('event-detail')}
+              className="flex h-20 justify-between items-center hover:scale-105 transition-all duration-100 hover:bg-zinc-200  bg-gray-100 px-4 py-2 rounded relative cursor-pointer "
             >
               {/* Event info */}
               <div>
@@ -102,15 +114,10 @@ console.log("update")
         <p className="text-center text-gray-500">No past events found.</p>
       )}
 
-      {/* Add Event Button */}
+      {/* Add Event Button
       <div className="mt-6 text-center">
-        <button
-          onClick={() => {"<NewEvent />"}}
-          className="shadow-md border border-gray-500  text-zinc-700 px-4 py-2 rounded hover:bg-gray-200 transition"
-        >
-            ➕ Create New Event
-        </button>
-      </div>
+        
+      </div> */}
 
      
     </div>

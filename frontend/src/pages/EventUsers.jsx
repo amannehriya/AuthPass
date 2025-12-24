@@ -112,7 +112,7 @@ const EventUsers = () => {
 
       {/* ✅ Virtualized List */}
       <Virtuoso
-        style={{ height: 400 }}
+        style={{ height: 500 }}
         totalCount={users.length}
         components={{
           EmptyPlaceholder:()=>(
